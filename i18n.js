@@ -1,0 +1,47 @@
+// 한국어(기본) / English
+window.I18N = {
+  ko: {
+    appName: "지오시커", tagline: "Google AI Studio · Gemini와 세계 지도 숨바꼭질", apiKey: "API 키",
+    modeSeek: "🔎 내가 찾기", modeHide: "🙈 내가 숨기",
+    controls: "지도 클릭 = 추측 · 드래그 이동 · 휠/핀치 확대 · 키보드: 방향키 커서 이동, Enter 추측, +/− 확대",
+    cluesTitle: "AI의 단서", nextClue: "다음 단서 (−10%)", giveUp: "포기하고 공개", nextRound: "다음 라운드 ▶", finish: "결과 보기 ▶",
+    round: "라운드", guessesLeft: "남은 추측", clue: "단서", score: "점수", total: "총점",
+    hideTitle: "숨을 도시를 고르세요", hideHelp: "지도 위 점(도시) 하나를 클릭해 숨으세요. AI 추적자가 최대 6번 추측하며, 매번 거리와 방향만 힌트로 받습니다. 400km 안에 들어오면 잡혀요!",
+    randomHide: "아무 데나 숨기", startHunt: "AI 추적 시작", aiStep: "AI 다음 추측 ▶", hidingAt: "숨은 곳",
+    scoreTitle: "점수", newGame: "새 게임",
+    found: "찾았다!", close: "가까워요", far: "멀어요", hot: "🔥 아주 뜨거움", warm: "♨️ 따뜻함", cool: "🌤 미지근", cold: "🧊 차가움",
+    dirs: ["북", "북동", "동", "남동", "남", "남서", "서", "북서"], toward: "쪽으로", away: "떨어져 있어요",
+    hiderWas: "숨은 곳", roundScore: "라운드 점수", caught: "AI에게 잡혔어요!", escaped: "끝까지 숨었어요! AI가 못 찾았어요",
+    aiThinking: "AI가 추리하는 중…", cluesLoading: "AI가 숨을 곳을 정하고 단서를 쓰는 중…", recapLoading: "AI가 여행 일지를 쓰는 중…",
+    gameOver: "게임 종료", recapTitle: "AI 여행 일지",
+    builtinTag: "기본 단서", demoTag: "데모", aiTag: "AI",
+    climateBands: { trop: "1년 내내 더운 열대", temp: "사계절이 있는 온대", cold: "길고 추운 겨울의 한대" },
+    foot: "API 키와 기록은 이 브라우저(localStorage)에만 저장되며 Google Gemini API 외 어디에도 전송되지 않습니다.",
+    keyTitle: "Gemini API 키 설정", keyHelp: "Google AI Studio(aistudio.google.com) → Get API key에서 무료로 발급받을 수 있습니다. 키가 없어도 기본 단서·기본 추적 봇으로 플레이할 수 있어요.",
+    model: "모델", cancel: "취소", save: "저장", saved: "저장되었습니다", fail: "실패",
+    best: "최고", demoMode: "데모 모드 — API 키 없이 미리 생성된 AI 단서·추리로 체험 중", km: "km",
+    lang: "Korean"
+  },
+  en: {
+    appName: "GeoSeeker", tagline: "Hide and seek on the world map with Google AI Studio · Gemini", apiKey: "API Key",
+    modeSeek: "🔎 I seek", modeHide: "🙈 I hide",
+    controls: "Click map = guess · drag to pan · wheel/pinch to zoom · keyboard: arrows move cursor, Enter guess, +/− zoom",
+    cluesTitle: "AI's clues", nextClue: "Next clue (−10%)", giveUp: "Give up & reveal", nextRound: "Next round ▶", finish: "See results ▶",
+    round: "Round", guessesLeft: "Guesses left", clue: "Clue", score: "Score", total: "Total",
+    hideTitle: "Pick a city to hide in", hideHelp: "Click a dot (city) to hide. The AI tracker gets up to 6 guesses and only learns distance and direction each time. Within 400 km and you're caught!",
+    randomHide: "Hide anywhere", startHunt: "Start AI hunt", aiStep: "AI next guess ▶", hidingAt: "Hiding in",
+    scoreTitle: "Score", newGame: "New game",
+    found: "Found you!", close: "Close", far: "Far", hot: "🔥 Very hot", warm: "♨️ Warm", cool: "🌤 Cool", cold: "🧊 Cold",
+    dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], toward: "", away: "away",
+    hiderWas: "Hideout", roundScore: "Round score", caught: "The AI caught you!", escaped: "You stayed hidden! The AI gave up",
+    aiThinking: "The AI is reasoning…", cluesLoading: "The AI is picking a hideout and writing clues…", recapLoading: "The AI is writing your travel log…",
+    gameOver: "Game over", recapTitle: "AI travel log",
+    builtinTag: "built-in", demoTag: "demo", aiTag: "AI",
+    climateBands: { trop: "a tropical place, hot all year", temp: "a temperate place with four seasons", cold: "a cold place with long winters" },
+    foot: "Your API key and records are stored only in this browser (localStorage) and sent nowhere except the Google Gemini API.",
+    keyTitle: "Gemini API key", keyHelp: "Get a free key at Google AI Studio (aistudio.google.com) → Get API key. Without a key you play with built-in clues and a built-in tracker bot.",
+    model: "Model", cancel: "Cancel", save: "Save", saved: "Saved", fail: "Failed",
+    best: "Best", demoMode: "Demo mode — using pre-generated AI clues and reasoning, no API key needed", km: "km",
+    lang: "English"
+  }
+};

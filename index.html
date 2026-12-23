@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>지오시커 — Google AI Studio(Gemini)와 세계 지도 숨바꼭질 게임</title>
+<meta name="description" content="Gemini가 세계 어딘가에 숨고 단서를 하나씩 던지면, 지도를 클릭해 찾아내는 지리 추리 게임. 반대로 내가 숨으면 Gemini가 거리·방향 힌트로 나를 추적합니다. 내장 세계지도, 무료, 설치 없음, 한국어/영어.">
+<meta name="keywords" content="지오시커, 지리 게임, 세계지도 게임, 숨바꼭질, 도시 맞히기, Google AI Studio, Gemini API, gemini-4-neon, AI 게임, GeoSeeker">
+<link rel="canonical" href="https://djai32521.github.io/GeoSeeker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="지오시커 — Gemini와 세계 숨바꼭질">
+<meta property="og:description" content="AI가 숨고 단서를 주면 지도에서 찾고, 내가 숨으면 AI가 추적한다. 무료 지리 추리 웹게임.">
+<meta property="og:url" content="https://djai32521.github.io/GeoSeeker/">
+<meta property="og:image" content="https://djai32521.github.io/GeoSeeker/og.png">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"지오시커 (GeoSeeker)","url":"https://djai32521.github.io/GeoSeeker/","applicationCategory":"GameApplication","genre":"Puzzle","gamePlatform":"Web browser","operatingSystem":"Web","inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"Gemini와 세계 지도 위에서 숨바꼭질하는 지리 추리 게임. Google AI Studio의 Gemini API로 단서 생성과 추적을 합니다."}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🧭</span><div><b data-i18n="appName">지오시커</b><small data-i18n="tagline"></small></div></div>
+  <div class="tools">
+    <button id="muteBtn" class="ghost icon" aria-label="sound">🔊</button>
+    <button id="langBtn" class="ghost" aria-label="language">EN</button>
+    <button id="keyBtn" class="ghost" data-i18n="apiKey">API 키</button>
+  </div>
+</header>
+<div id="demoBar" class="demobar" hidden data-i18n="demoMode"></div>
+
+<main class="layout">
+  <section class="stage">
+    <div class="tabs"><button id="tabSeek" class="tab on" data-i18n="modeSeek">내가 찾기</button><button id="tabHide" class="tab" data-i18n="modeHide">내가 숨기</button></div>
+    <div id="mapBox" class="mapbox">
+      <canvas id="map"></canvas>
+      <div class="hud" id="hud"></div>
+      <div id="say" class="say"><span class="who"></span><p></p></div>
+      <div id="banner" class="banner"></div>
+      <div class="zoom"><button id="zIn" aria-label="zoom in">＋</button><button id="zOut" aria-label="zoom out">－</button><button id="zFit" aria-label="fit">⤢</button></div>
+    </div>
+    <div class="bar"><small class="muted" data-i18n="controls"></small></div>
+  </section>
+
+  <aside class="side">
+    <section class="card" id="seekCard">
+      <div class="head"><h3 data-i18n="cluesTitle">AI의 단서</h3><span id="roundTag" class="pill"></span></div>
+      <ol id="clues" class="clues"></ol>
+      <div class="row"><button id="nextClue" class="ghost sm" data-i18n="nextClue">다음 단서 (-10%)</button><button id="giveUp" class="ghost sm" data-i18n="giveUp">포기하고 공개</button><button id="nextRound" class="primary sm" data-i18n="nextRound" hidden>다음 라운드 ▶</button></div>
+      <ul id="log" class="log"></ul>
+    </section>
+    <section class="card" id="hideCard" hidden>
+      <h3 data-i18n="hideTitle">숨을 도시를 고르세요</h3>
+      <p class="muted small" data-i18n="hideHelp"></p>
+      <div id="hideInfo" class="hideinfo"></div>
+      <div class="row"><button id="randomHide" class="ghost sm" data-i18n="randomHide">아무 데나 숨기</button><button id="startHunt" class="primary sm" data-i18n="startHunt" disabled>AI 추적 시작</button><button id="aiStep" class="primary sm" data-i18n="aiStep" hidden>AI 다음 추측 ▶</button></div>
+      <ul id="hlog" class="log"></ul>
+    </section>
+    <section class="card">
+      <div class="head"><h3 data-i18n="scoreTitle">점수</h3><button id="newGame" class="ghost sm" data-i18n="newGame">새 게임</button></div>
+      <div id="score" class="score"></div>
+      <div id="recap" class="recap muted"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span data-i18n="foot"></span>
+  <span>Map data: Natural Earth (public domain) · <a href="https://github.com/djai32521/GeoSeeker" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<dialog id="keyDlg">
+  <form method="dialog">
+    <h3 data-i18n="keyTitle">Gemini API 키 설정</h3>
+    <p class="muted" data-i18n="keyHelp"></p>
+    <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+    <label><span data-i18n="model">모델</span>
+      <select id="modelSel">
+        <option value="gemini-4-neon">gemini-4-neon — 기본 · 빠름</option>
+        <option value="gemini-4-carbon">gemini-4-carbon — 최고 성능</option>
+        <option value="gemini-helium">gemini-helium — 가벼움</option>
+        <option value="custom">직접 입력…</option>
+      </select>
+      <input id="modelIn" placeholder="gemini-..." hidden>
+    </label>
+    <div class="row end"><button value="cancel" class="ghost" data-i18n="cancel">취소</button><button id="keySave" value="ok" class="primary" data-i18n="save">저장</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
